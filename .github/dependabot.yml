@@ -4,3 +4,18 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+  - package-ecosystem: "nuget"
+    directories:
+      - "/src/LiquidTestReports.Cli"
+      - "/src/LiquidTestReports.Core"
+      - "/src/LiquidTestReports.Custom"
+      - "/src/LiquidTestReports.Markdown"
+      - "/test/LiquidTestReports.Cli.Tests"
+      - "/test/LiquidTestReports.Core.Tests"
+      - "/test/LogDebugger"
+      - "/test/SampleProject/SampleProject"
+      - "/test/SampleProject/SampleProject.Tests.MSTest"
+      - "/test/SampleProject/SampleProject.Tests.NUnit"
+      - "/test/SampleProject/SampleProject.Tests.xUnit"
+    schedule:
+      interval: "weekly"
