@@ -93,6 +93,7 @@ jobs:
     if: ${{ needs.build.outputs.publish == 'true' }}
     env:
       publish: ${{needs.build.outputs.publish}}
+      NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
     steps:
       - name: Download Artifact
         uses: actions/download-artifact@v4
@@ -104,5 +105,11 @@ jobs:
         run: |
           ls ${{ github.workspace }}/artifacts
 
+      - name: Warn about missing NuGet API key
+        if: ${{ env.NUGET_API_KEY == '' }}
+        run: |
+          echo "::warning::NUGET_API_KEY secret is not configured; NuGet publishing was skipped."
+
       - name: Publish to NuGet
+        if: ${{ env.NUGET_API_KEY != '' }}
         run: dotnet nuget push "**/artifacts/*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
