@@ -2,6 +2,11 @@ version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
+    open-pull-requests-limit: 10
+    groups:
+      github-actions:
+        patterns:
+          - "*"
     schedule:
       interval: "weekly"
   - package-ecosystem: "nuget"
@@ -17,5 +22,10 @@ updates:
       - "/test/SampleProject/SampleProject.Tests.MSTest"
       - "/test/SampleProject/SampleProject.Tests.NUnit"
       - "/test/SampleProject/SampleProject.Tests.xUnit"
+    open-pull-requests-limit: 10
+    groups:
+      nuget-dependencies:
+        patterns:
+          - "*"
     schedule:
       interval: "weekly"
