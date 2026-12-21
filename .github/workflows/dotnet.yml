@@ -18,7 +18,7 @@ jobs:
     outputs:
       publish: ${{ env.publish }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -37,7 +37,7 @@ jobs:
           echo VERSION=${{ steps.version_step.outputs.MajorMinorPatch}}-beta.${{ steps.version_step.outputs.PreReleaseTag }} >> $env:GITHUB_OUTPUT
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 8.x
 
@@ -60,7 +60,7 @@ jobs:
         run: liquid --inputs "File=**/*PullRequest*.trx" --title "Test Run ${{ steps.set_version.outputs.VERSION }}" --output-file report.md
 
       - name: Find Comment
-        uses: peter-evans/find-comment@v3
+        uses: peter-evans/find-comment@v4
         if: ${{ github.event_name == 'pull_request' }}
         id: fc
         with:
@@ -70,7 +70,7 @@ jobs:
 
       - name: Create comment
         if: ${{ github.event_name == 'pull_request' }}
-        uses: peter-evans/create-or-update-comment@v4
+        uses: peter-evans/create-or-update-comment@v5
         with:
           comment-id: ${{ steps.fc.outputs.comment-id }}
           issue-number: ${{ github.event.pull_request.number }}
@@ -81,7 +81,7 @@ jobs:
         run: dotnet pack 'src/LiquidTestReports.sln' --no-build -o ${{ github.workspace }}/artifacts -c Release -p:Version="${{ steps.set_version.outputs.VERSION }}"
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: drop
           path: ${{ github.workspace }}/artifacts
@@ -96,7 +96,7 @@ jobs:
       NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
     steps:
       - name: Download Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: drop
           path: ${{ github.workspace }}/artifacts
